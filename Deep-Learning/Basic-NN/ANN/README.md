@@ -1,4 +1,21 @@
-# What is an ANN?
+# 🧠 Artificial Neural Networks (ANN)
+
+Understanding Neural Networks from the ground up — learning the concepts, exploring the mathematics, and implementing everything from scratch.
+
+---
+
+## 📚 Table of Contents
+
+- [What is an ANN?](#-what-is-an-ann)
+- [How Do We Simulate It?](#-how-do-we-simulate-it)
+- [X — Input](#-x-input)
+- [W — Weights](#-w-weights)
+- [b — Bias](#-b-bias)
+- [Activation Function](#-act-activation-function)
+
+---
+
+## 🧠 What is an ANN?
 
 Before we start, what do you think about how humans think?
 
@@ -8,21 +25,25 @@ So, think about this: if we want to give machines the ability to learn from info
 
 Yes! We can simulate some aspects of this process using mathematics. We apply mathematical operations to data to discover patterns and relationships, then use what the machine has learned to make predictions or decisions.
 
-And this is where Neural Networks (NNs) come in!
+And this is where **Neural Networks (NNs)** come in!
 
-> **Note:** Artificial Neural Networks are inspired by biological neural networks, but they don't work exactly like the human brain.
+> 💡 **Note:** Artificial Neural Networks are inspired by biological neural networks, but they don't work exactly like the human brain.
 
 ![ANN VS Natural neural](img/Neural.png)
 
-![ANN](img/ANN.png)
+![Artificial Neural Network](img/ANN.png)
 
-## So, how do we simulate it?
+---
+
+## 🔍 How Do We Simulate It?
 
 We can think about the biological neuron and its artificial counterpart:
 
-- Dendrites → Input
-- Cell body (Soma) → Processes incoming signals (mathematical calculations).
-- Axon terminals → Pass the output to other neurons.
+| Biological Neuron | Artificial Neuron |
+|---|---|
+| Dendrites | Input |
+| Cell body (Soma) | Processes incoming signals (mathematical calculations) |
+| Axon terminals | Pass the output to other neurons |
 
 By taking inspiration from this structure, we can build an artificial neural network that learns patterns from data.
 
@@ -46,7 +67,11 @@ $$
 
 But what do those terms mean?
 
-## So let's start with X
+---
+
+## 📥 X — Input
+
+So let's start with X!
 
 To simplify things, think of `X` as the input features that we `feed` into a perceptron.
 
@@ -54,7 +79,7 @@ To simplify things, think of `X` as the input features that we `feed` into a per
 >
 > A perceptron is a basic artificial neuron and one of the fundamental building blocks of an ANN.
 
-### **But What is Feature?**
+### What is a Feature?
 
 A `feature` is a `characteristic or property of the problem` that we want the machine to learn from.
 
@@ -69,7 +94,7 @@ These are the characteristics that the machine will use to discover patterns and
 
 First, we need to provide the machine with data so it can learn from it by identifying patterns and relationships.
 
-### **Size of input Data**
+### Size of Input Data
 
 Okay, we understand what input data is, but does it have a specific size?
 
@@ -81,8 +106,8 @@ For example, when processing multiple examples, we can represent the input using
 
 Where:
 
-- `n = Number of features.`
-- `m = Number of examples (samples).`
+- `n` = Number of features.
+- `m` = Number of examples (samples).
 
 For example, if we have 3 features and 5 examples:
 
@@ -96,33 +121,39 @@ We can check its dimensions using:
 X.shape
 ```
 
-**`Important:`** In our current perceptron implementation, we start with a single input vector of shape `(n, 1)`. Later, we'll consider processing multiple examples using a matrix.
+> **Important:** In our current perceptron implementation, we start with a single input vector of shape `(n, 1)`. Later, we'll consider processing multiple examples using a matrix.
 
-## **W (Weights)**
+---
+
+## ⚖️ W — Weights
 
 Okay, now we understand what `X` is and why we need it. But what about the second term, `W`? What does it represent, and why do we need it?
 
-### **_What are Weights?_**
+### What are Weights?
 
 `Weights` are `learnable parameters` that determine how much each input feature contributes to the neuron's output.
 
 Initially, we usually `initialize` them with `random values`. During training, the neural network updates these values to improve its predictions and learn useful patterns from the data.
 
-**`Weights`** can be:
+**Weights can be:**
 
-- `Positive: The corresponding input contributes positively to the weighted sum.`
-- `Negative: The corresponding input contributes negatively to the weighted sum.`
-- `Close to zero: The corresponding input has a small contribution to the weighted sum.`
+| Weight Value | Meaning |
+|---|---|
+| Positive | The corresponding input contributes positively to the weighted sum. |
+| Negative | The corresponding input contributes negatively to the weighted sum. |
+| Close to zero | The corresponding input has a small contribution to the weighted sum. |
 
 So, we have answered two questions: what `weights` are and why we need them.
 
 Now, is there a specific size for `weights`?
 
-### **_Weights size_**
+### Weights Size
 
 Yes! The dimensions of the `weight` matrix depend on the number of `input features` and the `number of neurons` in the layer.
 
 Let's understand this using `matrix multiplication`.
+
+We have:
 
 $$
 X \in \mathbb{R}^{n \times m}
@@ -158,13 +189,15 @@ Here, `k` represents the number of neurons in the layer.
 
 For our current `single-neuron` perceptron, we have `k = 1`, so the weight matrix has shape `(1, n)` when using this matrix convention.
 
-## **_b (Bias)_**
+---
+
+## ➕ b — Bias
 
 Okay, okay! I understand `X` and `W`, but what about b?
 
 Oh, this is the **Bias!**
 
-### **_What is b?_**
+### What is b?
 
 **`Bias`** is a `learnable parameter` added to the weighted sum.
 
@@ -178,7 +211,7 @@ We can think of `bias` as the `intercept in a linear equation`.
 
 But why do we need it? And what happens if it `equals zero`?
 
-### **_Why do we need b?_**
+### Why Do We Need b?
 
 Let's look at the equation again:
 
@@ -188,31 +221,33 @@ $$
 
 This is a linear equation.
 
-**`Without bias:`**
+**Without bias:**
 
 $$
 y = wx
 $$
 
-![without bias](img/Without-b.png)
+![Without bias](img/Without-b.png)
 
 As you can see, `without bias`, the line always passes through the `origin (0, 0)`.
 
 This `limits the position` of the line because we `cannot shift it up or down` independently of its slope.
 
-**`With bias:`**
+**With bias:**
 
 $$
 y = wx + b
 $$
 
-![with bias](img/With-b.png)
+![With bias](img/With-b.png)
 
 Now, we can shift the line up or down by changing the `bias` without changing its slope.
 
 This gives the model more `flexibility` when `learning patterns from data`.
 
-## **Act (Activation function)**
+---
+
+## ⚡ Act — Activation Function
 
 Okay, okay! Now I understand `X`, `W`, and `b`. But what about `Act`?
 
@@ -226,7 +261,7 @@ For example, imagine a problem where the `relationship` between inputs and outpu
 
 If we only use linear operations, `even stacking multiple layers won't help` us learn more complex `non-linear relationships`.
 
-## **Why?**
+### Why?
 
 Because `composing linear transformations still produces a linear transformation.`
 
@@ -240,21 +275,25 @@ $$
 
 The `activation function` takes the weighted sum as input and transforms it into the neuron's output.
 
-### **_Types of Activation Functions_**
+### Types of Activation Functions
 
 We have several types of activation functions, such as:
 
-![Activation Function](img/Act-Function.png)
+![Activation Functions](img/Act-Function.png)
 
 `We don't use all of them for every problem.` Instead, we choose a suitable activation function depending on the problem and the role of the layer.
 
 For example:
 
-- `ReLU: Commonly used in hidden layers.`
-- `Sigmoid: Commonly used for binary classification outputs.`
-- `Softmax: Commonly used for multi-class classification outputs.`
-- `Linear: Commonly used for regression outputs.`
+- `ReLU`: Commonly used in hidden layers.
+- `Sigmoid`: Commonly used for binary classification outputs.
+- `Softmax`: Commonly used for multi-class classification outputs.
+- `Linear`: Commonly used for regression outputs.
 
 Each activation function has its own mathematical `behavior`, `advantages`, and `limitations`.
 
 We'll explore each one separately as we continue our journey.
+
+---
+
+**🚀 More concepts, mathematical explanations, and implementations will be added as we continue building Neural Networks from scratch.**
