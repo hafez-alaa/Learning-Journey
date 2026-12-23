@@ -10,7 +10,7 @@ Yes! We can simulate some aspects of this process using mathematics. We apply ma
 
 And this is where Neural Networks (NNs) come in!
 
-> > Note: Artificial Neural Networks are inspired by biological neural networks, but they don't work exactly like the human brain.
+> **Note:** Artificial Neural Networks are inspired by biological neural networks, but they don't work exactly like the human brain.
 
 ![ANN VS Natural neural](img/Neural.png)
 
@@ -20,11 +20,9 @@ And this is where Neural Networks (NNs) come in!
 
 We can think about the biological neuron and its artificial counterpart:
 
-Dendrites → Input
-
-Cell body (Soma) → Processes incoming signals (mathematical calculations).
-
-Axon terminals → Pass the output to other neurons.
+- Dendrites → Input
+- Cell body (Soma) → Processes incoming signals (mathematical calculations).
+- Axon terminals → Pass the output to other neurons.
 
 By taking inspiration from this structure, we can build an artificial neural network that learns patterns from data.
 
@@ -35,36 +33,36 @@ Actually, no! If you look at the ANN figure, you can find four important terms:
 - **X (Input)**
 - **W (Weights)**
 - **b (Bias)**
-  $$
-  z  = \sum_{i=1}^{n} wi.xi +b
-  $$
-- **and Act(z)**
-  $$
-    a = Act(z)
-  $$
 
-But what those terms mean ?
+$$
+z = \sum_{i=1}^{n} w_i x_i + b
+$$
+
+- **Act(z)**
+
+$$
+a = Act(z)
+$$
+
+But what do those terms mean?
 
 ## So let's start with X
 
 To simplify things, think of `X` as the input features that we `feed` into a perceptron.
 
-> **_What is Perceptron ?_**
+> **_What is Perceptron?_**
 >
-> A perceptron is a basic artificial neuron and one of the fundamental building blocks of an ANN
+> A perceptron is a basic artificial neuron and one of the fundamental building blocks of an ANN.
 
-### **But What is Feature ?**
+### **But What is Feature?**
 
-A `feature` is a `characteristic or property of the problem`that we want the machine to learn from.
+A `feature` is a `characteristic or property of the problem` that we want the machine to learn from.
 
 For example, if we want to predict house prices, our features might be:
 
 - `House size.`
-
 - `Number of rooms.`
-
 - `Number of bathrooms.`
-
 - `Location.`
 
 These are the characteristics that the machine will use to discover patterns and relationships with house prices.
@@ -84,7 +82,6 @@ For example, when processing multiple examples, we can represent the input using
 Where:
 
 - `n = Number of features.`
-
 - `m = Number of examples (samples).`
 
 For example, if we have 3 features and 5 examples:
@@ -99,13 +96,13 @@ We can check its dimensions using:
 X.shape
 ```
 
-**`Important:`** In our current perceptron implementation, we start with a single input vector of shape (n, 1). Later, we'll consider processing multiple examples using a matrix.
+**`Important:`** In our current perceptron implementation, we start with a single input vector of shape `(n, 1)`. Later, we'll consider processing multiple examples using a matrix.
 
 ## **W (Weights)**
 
 Okay, now we understand what `X` is and why we need it. But what about the second term, `W`? What does it represent, and why do we need it?
 
-### **_What is Weights ?_**
+### **_What are Weights?_**
 
 `Weights` are `learnable parameters` that determine how much each input feature contributes to the neuron's output.
 
@@ -114,9 +111,7 @@ Initially, we usually `initialize` them with `random values`. During training, t
 **`Weights`** can be:
 
 - `Positive: The corresponding input contributes positively to the weighted sum.`
-
 - `Negative: The corresponding input contributes negatively to the weighted sum.`
-
 - `Close to zero: The corresponding input has a small contribution to the weighted sum.`
 
 So, we have answered two questions: what `weights` are and why we need them.
@@ -169,9 +164,9 @@ Okay, okay! I understand `X` and `W`, but what about b?
 
 Oh, this is the **Bias!**
 
-### **_what is b ?_**
+### **_What is b?_**
 
-**`Bias`** is a `learnable parameter`added to the weighted sum.
+**`Bias`** is a `learnable parameter` added to the weighted sum.
 
 If we look at the equation:
 
@@ -183,9 +178,9 @@ We can think of `bias` as the `intercept in a linear equation`.
 
 But why do we need it? And what happens if it `equals zero`?
 
-### **_Why need b ?_**
+### **_Why do we need b?_**
 
-aLet's look at the equation again:
+Let's look at the equation again:
 
 $$
 y = wx + b
@@ -205,7 +200,7 @@ As you can see, `without bias`, the line always passes through the `origin (0, 0
 
 This `limits the position` of the line because we `cannot shift it up or down` independently of its slope.
 
-**`With bias`**:
+**`With bias:`**
 
 $$
 y = wx + b
@@ -245,7 +240,7 @@ $$
 
 The `activation function` takes the weighted sum as input and transforms it into the neuron's output.
 
-### **_Type of Act_**
+### **_Types of Activation Functions_**
 
 We have several types of activation functions, such as:
 
@@ -256,11 +251,8 @@ We have several types of activation functions, such as:
 For example:
 
 - `ReLU: Commonly used in hidden layers.`
-
 - `Sigmoid: Commonly used for binary classification outputs.`
-
 - `Softmax: Commonly used for multi-class classification outputs.`
-
 - `Linear: Commonly used for regression outputs.`
 
 Each activation function has its own mathematical `behavior`, `advantages`, and `limitations`.
