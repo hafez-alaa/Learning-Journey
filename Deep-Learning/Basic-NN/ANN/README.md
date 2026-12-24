@@ -291,7 +291,6 @@ For example:
 - `Linear`: Commonly used for regression outputs.
 
 Each activation function has its own mathematical `behavior`, `advantages`, and `limitations`.
-
 ## 🚧 Limitations of the Current Model
 
 Okay, we have built our first perceptron, and we understand how it receives input, calculates the weighted sum, and applies an activation function.
@@ -365,3 +364,4 @@ To do that, we will need to introduce:
 - **`Parameter Update:`** Changes the weights and bias to help the model make better predictions.
 
 Now, our model will not just calculate outputs. It will have a process to learn from data and improve its predictions.
+
